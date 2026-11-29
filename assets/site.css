@@ -190,6 +190,9 @@ h2.title { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.025em; line-he
 .col li small { display: block; color: var(--fg-subtle); font-size: .8rem; }
 @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
 
+.std { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: 1.1rem; padding: 1.1rem 1.5rem; box-shadow: var(--shadow); }
+.chip--std { font-weight: 600; color: var(--fg); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised)); padding: .3rem .9rem; font-size: .88rem; }
+
 /* Logos marquee */
 .marquee { overflow: hidden; margin-top: 2rem; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee__in { display: flex; gap: 4rem; width: max-content; animation: slide 34s linear infinite; align-items: center; }

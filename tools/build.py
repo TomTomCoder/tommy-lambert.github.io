@@ -61,9 +61,10 @@ T = {
     ("GH", "Code &amp; experiments", f'My public repositories are on <a href="{GITHUB}" rel="noopener">github.com/TomTomCoder</a>.', ["GitHub"]),
   ],
   skills_label="04 · Skills", skills_title="Skills, credentials and languages",
-  col=[("Top skills", [("No-code development platforms", ""), ("PostgreSQL", ""), ("ISO 27001", "")]),
+  col=[("Top skills", [("Technical team leadership", ""), ("Technology vision", ""), ("Budget management", ""), ("Cybersecurity", ""), ("Communication with executive management", ""), ("Complex project management", ""), ("AI and data", ""), ("No-code development platforms", ""), ("PostgreSQL", "")]),
        ("Certifications", [("NSE 2 Network Security Associate", ""), ("AWS Academy Learner Lab", "Foundation Services"), ("Python Complete Certification", ""), ("Web development", "HTML, CSS, JavaScript")]),
        ("Education &amp; languages", [("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Master 2, Data Management", "2015-2016"), ("MBA, double degree", "2015-2016"), ("French, English (UK)", "native or bilingual"), ("Spanish", "elementary")])],
+  std_title="Standards &amp; regulations", std=["ISO 27001", "ISO 42001", "GDPR", "AI Act"],
   eco="Technology partners and ecosystems I have worked with",
   quotes_label="05 · Kind words", quotes_title="What colleagues say",
   quotes_note="Recommendations are shown in their original language.",
@@ -124,9 +125,10 @@ T = {
     ("GH", "Code &amp; expérimentations", f'Mes dépôts publics sont sur <a href="{GITHUB}" rel="noopener">github.com/TomTomCoder</a>.', ["GitHub"]),
   ],
   skills_label="04 · Compétences", skills_title="Compétences, certifications et langues",
-  col=[("Principales compétences", [("Plateformes de développement sans code", ""), ("PostgreSQL", ""), ("ISO 27001", "")]),
+  col=[("Principales compétences", [("Leadership d'équipes techniques", ""), ("Vision technologique", ""), ("Gestion budgétaire", ""), ("Cybersécurité", ""), ("Communication avec la direction générale", ""), ("Gestion de projets complexes", ""), ("IA et data", ""), ("Plateformes de développement sans code", ""), ("PostgreSQL", "")]),
        ("Certifications", [("NSE 2 Network Security Associate", ""), ("AWS Academy Learner Lab", "Foundation Services"), ("Python Complete Certification", ""), ("Développement web", "HTML, CSS, JavaScript")]),
        ("Formation &amp; langues", [("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Master 2, Data Management", "2015-2016"), ("MBA, double diplôme", "2015-2016"), ("Français, anglais (UK)", "natif ou bilingue"), ("Espagnol", "élémentaire")])],
+  std_title="Normes &amp; réglementations", std=["ISO 27001", "ISO 42001", "RGPD", "IA Act"],
   eco="Partenaires technologiques et écosystèmes avec lesquels j'ai travaillé",
   quotes_label="05 · Recommandations", quotes_title="Ce que disent mes collègues",
   quotes_note="Les recommandations sont affichées dans leur langue d'origine (anglais).",
@@ -201,6 +203,7 @@ def render(lang):
     for h, items in c["col"]:
         li = "".join(f'<li>{a}{f"<small>{b}</small>" if b else ""}</li>' for a, b in items)
         cols += f'<div class="col rv"><h3>{h}</h3><ul>{li}</ul></div>'
+    std = "".join(f'<span class="chip chip--std">{x}</span>' for x in c["std"])
     logos = "".join(f'<img src="{pre}assets/img/{f}" alt="{n}" height="42" loading="lazy">' for n, f in LOGOS) * 2
     quotes = "".join(
         f'<figure class="quote rv" style="margin:0" lang="en"><p>“{q}”</p><footer><img src="{pre}assets/img/{img}" alt="" loading="lazy" width="42" height="42">{n}</footer></figure>'
@@ -278,6 +281,7 @@ def render(lang):
     <div class="label rv">{c["skills_label"]}</div>
     <h2 class="title rv">{c["skills_title"]}</h2>
     <div class="cols">{cols}</div>
+    <div class="std rv"><span class="label">{c["std_title"]}</span><div class="chips">{std}</div></div>
     <p class="sub rv" style="margin-top:3rem;font-size:.95rem">{c["eco"]}</p>
     <div class="marquee" aria-hidden="true"><div class="marquee__in">{logos}</div></div>
   </section>
