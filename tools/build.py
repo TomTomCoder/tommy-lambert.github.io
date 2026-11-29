@@ -62,8 +62,12 @@ T = {
   ],
   skills_label="04 · Skills", skills_title="Skills, credentials and languages",
   col=[("Top skills", [("Technical team leadership", ""), ("Technology vision", ""), ("Budget management", ""), ("Cybersecurity", ""), ("Communication with executive management", ""), ("Complex project management", ""), ("AI and data", ""), ("No-code development platforms", ""), ("PostgreSQL", "")]),
-       ("Certifications", [("NSE 2 Network Security Associate", ""), ("AWS Academy Learner Lab", "Foundation Services"), ("Python Complete Certification", ""), ("Web development", "HTML, CSS, JavaScript")]),
-       ("Education &amp; languages", [("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Master 2, Data Management", "2015-2016"), ("MBA, double degree", "2015-2016"), ("French, English (UK)", "native or bilingual"), ("Spanish", "elementary")])],
+       ("Education &amp; languages", [("Double degree in Data Management: MBA + Master 2 (Bac+5)", "2015-2016"), ("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("French, English (UK)", "native or bilingual"), ("Spanish", "elementary")])],
+  certs_title="Certifications",
+  certs=[("Cloud &amp; security", [("NSE 2 Network Security Associate", "Fortinet · 2022"), ("NSE 1 Information Security Awareness", "Fortinet · 2022"), ("AWS Academy Learner Lab, Foundation Services", "AWS · 2021"), ("AWS Academy Machine Learning Foundations", "AWS · 2021"), ("AWS Academy Cloud Foundations", "AWS · 2021")]),
+         ("Code &amp; no-code", [("Coda Doctorate", "Coda · 2023"), ("Webstudio", "Webstudio · 2024"), ("Python Complete Certification", "Mimo · 2021"), ("JavaScript Complete Certificate", "Mimo · 2021"), ("Web Development: HTML, CSS, JavaScript", "Mimo · 2020"), ("StackAdapt Platform Certification Course", "Credential Engine · 2018"), ("HTML5 &amp; CSS3, PHP &amp; MySQL", "OpenClassrooms · 2014")]),
+         ("Google (expired)", [("Digital Garage Certificate", "2017 to 2018"), ("Google Tag Manager Fundamentals", "2017 to 2018"), ("Advanced Google Analytics", "2017 to 2018"), ("Google Analytics for Beginners", "2017 to 2018")]),
+         ("Other", [("Jury member, Titres Professionnels level III and IV", "Direccte IDF · 2015 to 2017"), ("PADI Open Water &amp; Advanced", "PADI · 2019"), ("PADI Enriched Air Diver", "PADI · 2024")])],
   std_title="Standards &amp; regulations", std=["ISO 27001", "ISO 42001", "GDPR", "AI Act"],
   eco="Technology partners and ecosystems I have worked with",
   quotes_label="05 · Kind words", quotes_title="What colleagues say",
@@ -126,8 +130,12 @@ T = {
   ],
   skills_label="04 · Compétences", skills_title="Compétences, certifications et langues",
   col=[("Principales compétences", [("Leadership d'équipes techniques", ""), ("Vision technologique", ""), ("Gestion budgétaire", ""), ("Cybersécurité", ""), ("Communication avec la direction générale", ""), ("Gestion de projets complexes", ""), ("IA et data", ""), ("Plateformes de développement sans code", ""), ("PostgreSQL", "")]),
-       ("Certifications", [("NSE 2 Network Security Associate", ""), ("AWS Academy Learner Lab", "Foundation Services"), ("Python Complete Certification", ""), ("Développement web", "HTML, CSS, JavaScript")]),
-       ("Formation &amp; langues", [("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Master 2, Data Management", "2015-2016"), ("MBA, double diplôme", "2015-2016"), ("Français, anglais (UK)", "natif ou bilingue"), ("Espagnol", "élémentaire")])],
+       ("Formation &amp; langues", [("Double diplôme en Data Management : MBA + Master 2 (Bac+5)", "2015-2016"), ("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Français, anglais (UK)", "natif ou bilingue"), ("Espagnol", "élémentaire")])],
+  certs_title="Certifications",
+  certs=[("Cloud &amp; sécurité", [("NSE 2 Network Security Associate", "Fortinet · 2022"), ("NSE 1 Information Security Awareness", "Fortinet · 2022"), ("AWS Academy Learner Lab, Foundation Services", "AWS · 2021"), ("AWS Academy Machine Learning Foundations", "AWS · 2021"), ("AWS Academy Cloud Foundations", "AWS · 2021")]),
+         ("Code &amp; no-code", [("Coda Doctorate", "Coda · 2023"), ("Webstudio", "Webstudio · 2024"), ("Python Complete Certification", "Mimo · 2021"), ("JavaScript Complete Certificate", "Mimo · 2021"), ("Web Development : HTML, CSS, JavaScript", "Mimo · 2020"), ("StackAdapt Platform Certification Course", "Credential Engine · 2018"), ("HTML5 &amp; CSS3, PHP &amp; MySQL", "OpenClassrooms · 2014")]),
+         ("Google (expirées)", [("Digital Garage Certificate", "2017 à 2018"), ("Google Tag Manager Fundamentals", "2017 à 2018"), ("Advanced Google Analytics", "2017 à 2018"), ("Google Analytics for Beginners", "2017 à 2018")]),
+         ("Autres", [("Habilitation membre de jury, Titres Professionnels niveaux III et IV", "Direccte IDF · 2015 à 2017"), ("PADI Open Water &amp; Advanced", "PADI · 2019"), ("PADI Enriched Air Diver", "PADI · 2024")])],
   std_title="Normes &amp; réglementations", std=["ISO 27001", "ISO 42001", "RGPD", "IA Act"],
   eco="Partenaires technologiques et écosystèmes avec lesquels j'ai travaillé",
   quotes_label="05 · Recommandations", quotes_title="Ce que disent mes collègues",
@@ -203,6 +211,8 @@ def render(lang):
     for h, items in c["col"]:
         li = "".join(f'<li>{a}{f"<small>{b}</small>" if b else ""}</li>' for a, b in items)
         cols += f'<div class="col rv"><h3>{h}</h3><ul>{li}</ul></div>'
+    certs = "".join(
+        f'<div><h4>{g}</h4><ul>' + "".join(f'<li>{n}<small>{d}</small></li>' for n, d in it) + '</ul></div>' for g, it in c["certs"])
     std = "".join(f'<span class="chip chip--std">{x}</span>' for x in c["std"])
     logos = "".join(f'<img src="{pre}assets/img/{f}" alt="{n}" height="42" loading="lazy">' for n, f in LOGOS) * 2
     quotes = "".join(
@@ -281,6 +291,7 @@ def render(lang):
     <div class="label rv">{c["skills_label"]}</div>
     <h2 class="title rv">{c["skills_title"]}</h2>
     <div class="cols">{cols}</div>
+    <div class="certs rv"><h3>{c["certs_title"]}</h3><div class="certs__grid">{certs}</div></div>
     <div class="std rv"><span class="label">{c["std_title"]}</span><div class="chips">{std}</div></div>
     <p class="sub rv" style="margin-top:3rem;font-size:.95rem">{c["eco"]}</p>
     <div class="marquee" aria-hidden="true"><div class="marquee__in">{logos}</div></div>
