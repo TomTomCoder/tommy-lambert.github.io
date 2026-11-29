@@ -159,13 +159,14 @@ h2.title { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.025em; line-he
 
 /* Stacked sticky cards (journey) */
 .stack { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
-.card { position: sticky; top: calc(var(--card-top) + var(--i) * var(--card-peek)); background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: clamp(1.4rem, 3.4vw, 2.6rem); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; min-height: 22rem; }
+.card { position: relative; top: calc(var(--card-top) + var(--i) * var(--card-peek)); background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; min-height: 18rem; }
 .card h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; line-height: 1.15; margin: .5rem 0 .3rem; }
 .card .co { color: var(--accent); font-weight: 600; }
 .card p { color: var(--fg-muted); margin-top: .9rem; }
 .card ul.hl { display: grid; gap: .55rem; align-content: center; }
-.card ul.hl li { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .9rem; border: 1px solid var(--border); background: var(--bg-subtle); border-radius: var(--radius); font-size: .93rem; }
+.card ul.hl li { line-height: 1.45; display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .9rem; border: 1px solid var(--border); background: var(--bg-subtle); border-radius: var(--radius); font-size: .88rem; }
 .card ul.hl li::before { content: ""; flex: none; width: .55rem; height: .55rem; margin-top: .5rem; border-radius: 2px; background: linear-gradient(135deg, var(--ai-1), var(--ai-4)); transform: rotate(45deg); }
+@media (min-width: 801px) and (min-height: 780px) { .card { position: sticky; } }
 @media (max-width: 800px) { .card { position: static; grid-template-columns: 1fr; min-height: 0; } }
 
 /* Project tiles with 3D tilt */
