@@ -51,8 +51,9 @@ T = {
      ["MSc International Esports Communication (Paris, London, Seoul)", "Big Data training: Python, Spark, Kafka, AWS", "100+ people supervised at tenthavenue", "40+ ad-tech partnerships"]),
   ],
   projects_label="03 · Projects", projects_title="Work I am proud of",
-  projects_sub="Professional projects drawn from my LinkedIn profile.",
+  projects_sub="Professional and technology projects.",
   tiles=[
+    ("RS", "Rust development", "For about a year I have been learning and writing Rust to migrate technology solutions: higher performance, lower costs and stronger security.", ["Rust", "Performance", "Cost", "Security"]),
     ("IS", "IS unification at Converteo", "Master plan, HRIS, identity governance and AI workflows for a fast-growing consultancy.", ["Converteo", "2025 to now"]),
     ("AI", "Internal AI engine", "LLM + RAG on a vector database to draft sales responses, with a 35% cut in production time.", ["meja", "LLM · RAG"]),
     ("DB", "Bespoke data-driven tools", "CRM, consultant hub, workload management, quote generation, mission kick-off and document hub.", ["meja", "Automation"]),
@@ -61,7 +62,7 @@ T = {
     ("GH", "Code &amp; experiments", f'My public repositories are on <a href="{GITHUB}" rel="noopener">github.com/TomTomCoder</a>.', ["GitHub"]),
   ],
   skills_label="04 · Skills", skills_title="Skills, credentials and languages",
-  col=[("Top skills", [("Technical team leadership", ""), ("Technology vision", ""), ("Budget management", ""), ("Cybersecurity", ""), ("Communication with executive management", ""), ("Complex project management", ""), ("AI and data", ""), ("No-code development platforms", ""), ("PostgreSQL", "")]),
+  col=[("Top skills", [("Technical team leadership", ""), ("Technology vision", ""), ("Budget management", ""), ("Cybersecurity", ""), ("Communication with executive management", ""), ("Complex project management", ""), ("AI and data", ""), ("Rust development", ""), ("No-code development platforms", ""), ("PostgreSQL", "")]),
        ("Education &amp; languages", [("Double degree in Data Management: MBA + Master 2 (Bac+5)", "2015-2016"), ("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("French, English (UK)", "native or bilingual"), ("Spanish", "elementary")])],
   certs_title="Certifications",
   certs=[("Cloud &amp; security", [("NSE 2 Network Security Associate", "Fortinet · 2022"), ("NSE 1 Information Security Awareness", "Fortinet · 2022"), ("AWS Academy Learner Lab, Foundation Services", "AWS · 2021"), ("AWS Academy Machine Learning Foundations", "AWS · 2021"), ("AWS Academy Cloud Foundations", "AWS · 2021")]),
@@ -119,8 +120,9 @@ T = {
      ["MSc International Esports Communication (Paris, Londres, Séoul)", "Formation Big Data : Python, Spark, Kafka, AWS", "100+ collaborateurs encadrés chez tenthavenue", "40+ partenariats ad-tech"]),
   ],
   projects_label="03 · Projets", projects_title="Réalisations dont je suis fier",
-  projects_sub="Projets professionnels issus de mon profil LinkedIn.",
+  projects_sub="Projets professionnels et technologiques.",
   tiles=[
+    ("RS", "Développement Rust", "Depuis un an, j'ai débuté le développement Rust pour migrer des solutions technologiques : plus de performance, des coûts réduits et une sécurité renforcée.", ["Rust", "Performance", "Coûts", "Sécurité"]),
     ("SI", "Unification du SI chez Converteo", "Schéma directeur, SIRH, gouvernance des identités et workflows IA pour un cabinet en forte croissance.", ["Converteo", "2025 à aujourd'hui"]),
     ("IA", "Moteur IA interne", "LLM + RAG sur base vectorielle pour rédiger les réponses commerciales, avec 35 % de temps de production en moins.", ["meja", "LLM · RAG"]),
     ("DB", "Outils data-driven sur mesure", "CRM, hub consultants, gestion des charges, génération de devis, initialisation de mission et centralisation documentaire.", ["meja", "Automatisation"]),
@@ -129,7 +131,7 @@ T = {
     ("GH", "Code &amp; expérimentations", f'Mes dépôts publics sont sur <a href="{GITHUB}" rel="noopener">github.com/TomTomCoder</a>.', ["GitHub"]),
   ],
   skills_label="04 · Compétences", skills_title="Compétences, certifications et langues",
-  col=[("Principales compétences", [("Leadership d'équipes techniques", ""), ("Vision technologique", ""), ("Gestion budgétaire", ""), ("Cybersécurité", ""), ("Communication avec la direction générale", ""), ("Gestion de projets complexes", ""), ("IA et data", ""), ("Plateformes de développement sans code", ""), ("PostgreSQL", "")]),
+  col=[("Principales compétences", [("Leadership d'équipes techniques", ""), ("Vision technologique", ""), ("Gestion budgétaire", ""), ("Cybersécurité", ""), ("Communication avec la direction générale", ""), ("Gestion de projets complexes", ""), ("IA et data", ""), ("Développement Rust", ""), ("Plateformes de développement sans code", ""), ("PostgreSQL", "")]),
        ("Formation &amp; langues", [("Double diplôme en Data Management : MBA + Master 2 (Bac+5)", "2015-2016"), ("MITx on edX", "Entrepreneurship 103, 2021-2022"), ("Français, anglais (UK)", "natif ou bilingue"), ("Espagnol", "élémentaire")])],
   certs_title="Certifications",
   certs=[("Cloud &amp; sécurité", [("NSE 2 Network Security Associate", "Fortinet · 2022"), ("NSE 1 Information Security Awareness", "Fortinet · 2022"), ("AWS Academy Learner Lab, Foundation Services", "AWS · 2021"), ("AWS Academy Machine Learning Foundations", "AWS · 2021"), ("AWS Academy Cloud Foundations", "AWS · 2021")]),
@@ -206,7 +208,7 @@ def render(lang):
     tiles = ""
     for i, (ic, h, p, ch) in enumerate(c["tiles"]):
         chips = "".join(f'<span class="chip">{x}</span>' for x in ch)
-        tiles += f'<article class="tile rv" style="--d:{i % 3}"><div class="ic">{ic}</div><h3>{h}</h3><p>{p}</p><div class="chips">{chips}</div></article>'
+        tiles += f'<article class="tile{" tile--wide" if ic == "RS" else ""} rv" style="--d:{i % 3}"><div class="ic">{ic}</div><h3>{h}</h3><p>{p}</p><div class="chips">{chips}</div></article>'
     cols = ""
     for h, items in c["col"]:
         li = "".join(f'<li>{a}{f"<small>{b}</small>" if b else ""}</li>' for a, b in items)

@@ -171,6 +171,8 @@ h2.title { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.025em; line-he
 /* Project tiles with 3D tilt */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2.4rem; perspective: 1200px; }
 .tile { background: var(--bg-raised); border: 1px solid var(--border-strong); border-radius: 1.1rem; padding: 1.5rem; box-shadow: var(--shadow); transform-style: preserve-3d; transition: transform .35s var(--ease), box-shadow .3s; position: relative; overflow: hidden; }
+.tile--wide { grid-column: 1 / -1; }
+.tile--wide p { max-width: 46rem; }
 .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), #6366f122, transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .tile:hover::before { opacity: 1; }
 .tile .ic { width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: grid; place-items: center; background: linear-gradient(135deg, var(--ai-1), var(--ai-3)); color: #fff; font-family: var(--mono); font-size: .85rem; transform: translateZ(30px); }
